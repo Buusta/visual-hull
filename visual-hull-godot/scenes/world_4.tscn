@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cw0yh2jygtrom"]
+
+[ext_resource type="ArrayMesh" uid="uid://d0tcji18gnrc3" path="res://assets/stanford-bunny.obj" id="2_kiokp"]
+[ext_resource type="PackedScene" uid="uid://dkurh53gv86gy" path="res://assets/smooth_backdrop.fbx" id="3_3m0gu"]
+[ext_resource type="PackedScene" uid="uid://158emulpwys3" path="res://assets/conveyor_belt.glb" id="4_o7h1l"]
+[ext_resource type="Shader" uid="uid://becc38kfkdmrp" path="res://assets/belt_shader.gdshader" id="5_rwd0d"]
+[ext_resource type="Script" uid="uid://cvq0d6xynjrsk" path="res://scripts/screen_shot.gd" id="6_o7h1l"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ib22j"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_tjjxi"]
+sky_material = SubResource("ProceduralSkyMaterial_ib22j")
+
+[sub_resource type="Environment" id="Environment_kiokp"]
+background_mode = 2
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_tjjxi")
+tonemap_mode = 4
+tonemap_exposure = 1.32
+tonemap_agx_contrast = 1.36
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_125dy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_125dy"]
+albedo_color = Color(0.29072073, 0.2907207, 0.2907207, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utnsd"]
+albedo_color = Color(0.021434652, 0.02143463, 0.021434627, 1)
+disable_receive_shadows = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6d3dm"]
+render_priority = 0
+shader = ExtResource("5_rwd0d")
+shader_parameter/belt_color = Color(0.07, 0.07, 0.08, 1)
+shader_parameter/wear_color = Color(0.065525934, 0.05987773, 0.050463296, 1)
+shader_parameter/scroll_offset = -0.129
+shader_parameter/scroll_dir = Vector2(0, 1)
+shader_parameter/uv_scale = Vector2(1, 6)
+shader_parameter/noise_scale = 38.24
+shader_parameter/bump_strength = 0.076
+shader_parameter/rib_count = 9.41
+shader_parameter/rib_strength = 1.92
+shader_parameter/roughness_val = 0.8030000381425
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_54a6y"]
+size = Vector2(0.375, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wjaxi"]
+transparency = 1
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 0.17
+
+[node name="Node3D" type="Node3D" unique_id=121635483]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=342202760]
+environment = SubResource("Environment_kiokp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=834861081]
+transform = Transform3D(-0.8485985, -0.45815986, 0.26451868, 2.7805946e-08, 0.49999994, 0.86602545, -0.5290374, 0.73490787, -0.4242992, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 13.0
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=125908449]
+visible = false
+mesh = SubResource("PlaneMesh_125dy")
+surface_material_override/0 = SubResource("StandardMaterial3D_125dy")
+
+[node name="VisualLaser" type="AreaLight3D" parent="." unique_id=837374410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.523, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 5000.0
+area_range = 0.002
+
+[node name="StanfordBunny" type="MeshInstance3D" parent="." unique_id=561993812]
+transform = Transform3D(0.15538356, 0, 0.98785424, 0, 1, 0, -0.98785424, 0, 0.15538356, 0, -0.013, -0.028)
+mesh = ExtResource("2_kiokp")
+
+[node name="Cameras" type="Node3D" parent="." unique_id=432404382]
+
+[node name="Camera3D" type="Camera3D" parent="Cameras" unique_id=1739846169]
+transform = Transform3D(0.7716242, -0.28728914, 0.56750417, 0, 0.8921918, 0.4516566, -0.63607866, -0.34850916, 0.6884368, 0.17199707, 0.22200012, 0.21599579)
+fov = 50.0
+
+[node name="Camera3D2" type="Camera3D" parent="Cameras" unique_id=559262173]
+transform = Transform3D(-0.70710677, 0.37575555, -0.59900564, 0, 0.8471219, 0.5313986, 0.70710677, 0.37575555, -0.59900564, -0.17900085, 0.22200012, -0.15999985)
+fov = 50.0
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1730024919]
+transform = Transform3D(1, 0, 0, 0, 0.99160564, -0.12929931, 0, 0.12929931, 0.99160564, 0, 0, 0.27846986)
+light_energy = 0.053
+
+[node name="smooth_backdrop" parent="." unique_id=998662217 instance=ExtResource("3_3m0gu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09331629, 0)
+
+[node name="Plane" parent="smooth_backdrop" index="0" unique_id=1824824632]
+surface_material_override/0 = SubResource("StandardMaterial3D_utnsd")
+
+[node name="conveyor_belt" parent="." unique_id=147540246 instance=ExtResource("4_o7h1l")]
+transform = Transform3D(4.776714e-17, -0.025, 1.0927848e-09, -1.0927848e-09, -1.0927848e-09, -0.025, 0.025, 0, -1.0927848e-09, 0, 0, 0)
+
+[node name="Cylinder" parent="conveyor_belt" index="0" unique_id=1004713412]
+surface_material_override/0 = SubResource("ShaderMaterial_6d3dm")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1142221145]
+transform = Transform3D(1, 0, 0, 0, -0.4125992, 0.9109127, 0, -0.9109127, -0.4125992, 0.046, 0.152, -0.216)
+light_energy = 0.015
+shadow_enabled = true
+
+[node name="ScreenShot" type="Node" parent="." unique_id=1017629783]
+script = ExtResource("6_o7h1l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1186152799]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.124, -0.002)
+transparency = 0.13
+mesh = SubResource("PlaneMesh_54a6y")
+surface_material_override/0 = SubResource("StandardMaterial3D_wjaxi")
+
+[editable path="smooth_backdrop"]
+[editable path="conveyor_belt"]

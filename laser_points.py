@@ -2,18 +2,15 @@ import cv2
 import json
 import numpy as np
 from pathlib import Path
-import time
 
 # ---------------- Configuration ----------------
 SCAN_DIR = Path("visual-hull-godot/laser_scan")      # copy of res://laser_scan (images + scan.json)
 OUT_PLY = Path("visual-hull-godot/laser_points/laser_points.ply")
 OUT_NPY = Path("visual-hull-godot/laser_points/laser_points.npy")
-RED_THRESHOLD = 128                # red channel > threshold = laser pixel
+RED_THRESHOLD = 180                # red channel must be above this
+OTHER_MAX = 80                    # green and blue must be below this (rules out white/grey)
 MIN_RUN = 2                        # ignore runs shorter than this many pixels
-MERGE_DIST = 0.001   # metres; points closer than this are merged (0 = off)
 # ------------------------------------------------
-
-t_start = time.perf_counter()
 
 data = json.loads((SCAN_DIR / "scan.json").read_text())
 plane_point = np.array(data["laser_plane"]["point"])
@@ -40,7 +37,8 @@ for step in data["steps"]:
             continue
         h, w = img.shape[:2]
 
-        mask = img[:, :, 2] > RED_THRESHOLD            # BGR: index 2 = red
+        b, g, r = img[:, :, 0], img[:, :, 1], img[:, :, 2]   # BGR order
+        mask = (r > RED_THRESHOLD) & (g < OTHER_MAX) & (b < OTHER_MAX)
 
         # Pad a dark row above and below, so every run has a start and an end.
         padded = np.zeros((h + 2, w), dtype=np.int8)
@@ -84,17 +82,6 @@ if not all_points:
     raise RuntimeError("No laser pixels found. Check RED_THRESHOLD and the images.")
 
 cloud = np.concatenate(all_points)
-
-if MERGE_DIST > 0:
-    before = len(cloud)
-    cells = np.floor(cloud / MERGE_DIST).astype(np.int64)
-    _, inverse, counts = np.unique(cells, axis=0, return_inverse=True, return_counts=True)
-    inverse = inverse.ravel()
-    cloud = np.stack(
-        [np.bincount(inverse, weights=cloud[:, k]) for k in range(3)], axis=1
-    ) / counts[:, None]
-    print(f"Merged {before} -> {len(cloud)} points")
-
 np.save(OUT_NPY, cloud)
 
 with open(OUT_PLY, "w") as f:
@@ -106,6 +93,3 @@ with open(OUT_PLY, "w") as f:
 
 print(f"\nSaved {len(cloud)} points to {OUT_PLY} and {OUT_NPY}")
 print("Bounding box min:", cloud.min(axis=0), "max:", cloud.max(axis=0))
-
-elapsed = time.perf_counter() - t_start
-print(f"Processing time: {elapsed:.2f} s ({elapsed / len(data['steps']) * 1000:.1f} ms per step)")
