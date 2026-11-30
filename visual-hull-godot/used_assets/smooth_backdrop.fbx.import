@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dkurh53gv86gy"
-path="res://.godot/imported/smooth_backdrop.fbx-ff93e8a6470ae2bbc7c111308497f133.scn"
+path="res://.godot/imported/smooth_backdrop.fbx-04a1e4a7b5bd67650baffa00c3530982.scn"
 
 [deps]
 
-source_file="res://assets/smooth_backdrop.fbx"
-dest_files=["res://.godot/imported/smooth_backdrop.fbx-ff93e8a6470ae2bbc7c111308497f133.scn"]
+source_file="res://used_assets/smooth_backdrop.fbx"
+dest_files=["res://.godot/imported/smooth_backdrop.fbx-04a1e4a7b5bd67650baffa00c3530982.scn"]
 
 [params]
 

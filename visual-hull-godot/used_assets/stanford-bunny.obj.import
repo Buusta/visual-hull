@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://d0tcji18gnrc3"
-path="res://.godot/imported/stanford-bunny.obj-9ac2de80e075c9a95b53c69bf7b3d05c.mesh"
+path="res://.godot/imported/stanford-bunny.obj-5de0af8727dcf6a08fbc38dd9b7334f7.mesh"
 
 [deps]
 
-files=["res://.godot/imported/stanford-bunny.obj-9ac2de80e075c9a95b53c69bf7b3d05c.mesh"]
+files=["res://.godot/imported/stanford-bunny.obj-5de0af8727dcf6a08fbc38dd9b7334f7.mesh"]
 
-source_file="res://assets/stanford-bunny.obj"
-dest_files=["res://.godot/imported/stanford-bunny.obj-9ac2de80e075c9a95b53c69bf7b3d05c.mesh", "res://.godot/imported/stanford-bunny.obj-9ac2de80e075c9a95b53c69bf7b3d05c.mesh"]
+source_file="res://used_assets/stanford-bunny.obj"
+dest_files=["res://.godot/imported/stanford-bunny.obj-5de0af8727dcf6a08fbc38dd9b7334f7.mesh", "res://.godot/imported/stanford-bunny.obj-5de0af8727dcf6a08fbc38dd9b7334f7.mesh"]
 
 [params]
 
