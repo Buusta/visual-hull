@@ -96,7 +96,7 @@ keep_fraction = 0.35000000000000003
 [node name="smooth_backdrop" parent="." unique_id=1141543382 instance=ExtResource("2_qxp7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10081567, 0)
 
-[node name="Plane" parent="smooth_backdrop" index="0" unique_id=213408359]
+[node name="Plane" parent="smooth_backdrop" index="0" unique_id=1735291739]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0.12961417, 0)
 surface_material_override/0 = SubResource("StandardMaterial3D_4r7p4")
 
@@ -105,7 +105,7 @@ transform = Transform3D(-0.17877463, 0, -0.98389006, 0, 1, 0, 0.98389006, 0, -0.
 light_energy = 0.036
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1902599870]
-transform = Transform3D(0.74315083, -0.20954496, 0.6354666, 0, 0.94969934, 0.31316313, -0.66912395, -0.23272744, 0.70576984, 0.30331874, 0.14680612, 0.32819748)
+transform = Transform3D(0.9790472, -0.08766627, 0.18379675, 0, 0.9025858, 0.43050998, -0.20363355, -0.4214896, 0.8836741, 0.14032793, 0.145859, 0.40702128)
 fov = 48.5
 
 [node name="ScreenShot" type="Node" parent="." unique_id=650319733]
