@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "created_at": "2026-12-15T15:20:59.823072+01:00",
+  "width": 640,
+  "height": 480,
+  "fps": 30,
+  "camera_serials": [
+    "261822073240",
+    "261922072300"
+  ],
+  "background_captured": true,
+  "object_captured": true,
+  "coordinate_system": "RealSense point-cloud XYZ in meters; x right, y down, z forward",
+  "points_description": "camera_*_points.npy contains background-filtered XYZ points captured by the live script",
+  "point_counts": {
+    "a": {
+      "raw_points": 307200,
+      "filtered_points": 17369
+    },
+    "b": {
+      "raw_points": 307200,
+      "filtered_points": 18996
+    }
+  },
+  "object_capture_at": "2026-12-15T15:22:02.493831+01:00"
+}

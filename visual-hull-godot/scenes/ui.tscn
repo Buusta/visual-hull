@@ -1,0 +1,263 @@
+[gd_scene format=3 uid="uid://dy81sk55vow6e"]
+
+[ext_resource type="Script" uid="uid://n38xbxe5x8mj" path="res://scripts/read_cam.gd" id="1_nt7q6"]
+[ext_resource type="PackedScene" uid="uid://dkurh53gv86gy" path="res://used_assets/smooth_backdrop.fbx" id="2_x4jx1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nt7q6"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_x4jx1"]
+sky_material = SubResource("ProceduralSkyMaterial_nt7q6")
+
+[sub_resource type="Environment" id="Environment_yev5y"]
+background_mode = 1
+sky = SubResource("Sky_x4jx1")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yev5y"]
+albedo_color = Color(0.021434652, 0.02143463, 0.021434627, 1)
+
+[node name="Control" type="Control" unique_id=353291138]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=720807809]
+environment = SubResource("Environment_yev5y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=222096492]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="ReadCam" type="Control" parent="." unique_id=1215310817 node_paths=PackedStringArray("cam_a_view", "cam_b_view", "background_button", "capture_button", "status_label", "slider_tx", "slider_ty", "slider_tz", "slider_rx", "slider_ry", "slider_rz", "icp_button", "reset_button", "save_button", "view_container", "pivot", "camera", "hull_mesh", "points_mesh", "points_b_mesh")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_nt7q6")
+cam_a_view = NodePath("../GridContainer/CamAFrame")
+cam_b_view = NodePath("../CamBFrame")
+background_button = NodePath("../BackgroundButton")
+capture_button = NodePath("../SnapshotButton")
+status_label = NodePath("../StatusLabel")
+slider_tx = NodePath("../Node/Tx")
+slider_ty = NodePath("../Node/Ty")
+slider_tz = NodePath("../Node/Tz")
+slider_rx = NodePath("../Node/Rx")
+slider_ry = NodePath("../Node/Ry")
+slider_rz = NodePath("../Node/Rz")
+translation_range = 0.25
+icp_button = NodePath("../Node/IcpButton")
+reset_button = NodePath("../Node/ResetButton")
+save_button = NodePath("../Node/SaveButton")
+view_container = NodePath("../GridContainer/SubViewportContainer")
+pivot = NodePath("../Pivot")
+camera = NodePath("../GridContainer/SubViewportContainer/SubViewport/Camera3D")
+hull_mesh = NodePath("../HullMesh")
+points_mesh = NodePath("../PointMeshA")
+points_b_mesh = NodePath("../PointMeshB")
+orbit_distance = 0.25
+
+[node name="CamBFrame" type="TextureRect" parent="." unique_id=319016980]
+custom_minimum_size = Vector2(960, 600)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -540.0
+offset_right = 960.0
+grow_vertical = 0
+expand_mode = 2
+
+[node name="SnapshotButton" type="Button" parent="." unique_id=952341706]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 656.0
+offset_top = -150.0
+offset_right = 776.0
+offset_bottom = -118.99988
+grow_horizontal = 2
+grow_vertical = 0
+text = "Capture depth"
+
+[node name="BackgroundButton" type="Button" parent="." unique_id=295664330]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 631.0
+offset_top = -85.0
+offset_right = 798.0
+offset_bottom = -53.999878
+grow_horizontal = 2
+grow_vertical = 0
+text = "Capture background"
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1824592970]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -29.5
+offset_top = 50.0
+offset_right = 29.5
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "STATUS"
+
+[node name="HullMesh" type="MeshInstance3D" parent="." unique_id=828840320]
+
+[node name="PointMeshA" type="MeshInstance3D" parent="." unique_id=404004919]
+
+[node name="PointMeshB" type="MeshInstance3D" parent="." unique_id=91177147]
+
+[node name="Pivot" type="Node3D" parent="." unique_id=245120657]
+
+[node name="Node" type="Node" parent="." unique_id=455679064]
+
+[node name="Tx" type="HSlider" parent="Node" unique_id=1892830035]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1178.0
+offset_top = 142.0
+offset_right = 1478.0
+offset_bottom = 158.0
+grow_vertical = 2
+
+[node name="Ty" type="HSlider" parent="Node" unique_id=1043387338]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1178.0
+offset_top = 179.0
+offset_right = 1478.0
+offset_bottom = 195.0
+grow_vertical = 2
+
+[node name="Tz" type="HSlider" parent="Node" unique_id=2108501663]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1181.0
+offset_top = 214.0
+offset_right = 1481.0
+offset_bottom = 230.0
+grow_vertical = 2
+
+[node name="Rx" type="HSlider" parent="Node" unique_id=1823282458]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1182.0
+offset_top = 324.0
+offset_right = 1482.0
+offset_bottom = 340.0
+grow_vertical = 2
+
+[node name="Ry" type="HSlider" parent="Node" unique_id=2063927548]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1182.0
+offset_top = 361.0
+offset_right = 1482.0
+offset_bottom = 377.0
+grow_vertical = 2
+
+[node name="Rz" type="HSlider" parent="Node" unique_id=1376703192]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1185.0
+offset_top = 396.0
+offset_right = 1485.0
+offset_bottom = 412.0
+grow_vertical = 2
+
+[node name="IcpButton" type="Button" parent="Node" unique_id=1588441890]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 51.0
+offset_top = -168.0
+offset_right = 171.0
+offset_bottom = -136.99988
+grow_horizontal = 2
+grow_vertical = 0
+text = "Icp
+"
+
+[node name="ResetButton" type="Button" parent="Node" unique_id=1754359717]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 47.0
+offset_top = -128.0
+offset_right = 214.0
+offset_bottom = -96.99988
+grow_horizontal = 2
+grow_vertical = 0
+text = "Reset
+"
+
+[node name="SaveButton" type="Button" parent="Node" unique_id=1261081567]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = -89.0
+offset_right = 212.0
+offset_bottom = -57.999878
+grow_horizontal = 2
+grow_vertical = 0
+text = "Save"
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1724438147]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 2
+
+[node name="CamAFrame" type="TextureRect" parent="GridContainer" unique_id=606905143]
+custom_minimum_size = Vector2(960, 600)
+layout_mode = 2
+expand_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="GridContainer" unique_id=371193228]
+custom_minimum_size = Vector2(960, 600)
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="GridContainer/SubViewportContainer" unique_id=1361887043]
+handle_input_locally = false
+size = Vector2i(960, 600)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="GridContainer/SubViewportContainer/SubViewport" unique_id=1391615252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="smooth_backdrop" parent="GridContainer/SubViewportContainer/SubViewport" unique_id=481152283 instance=ExtResource("2_x4jx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.91929984, 0)
+visible = false
+
+[node name="Plane" parent="GridContainer/SubViewportContainer/SubViewport/smooth_backdrop" index="0" unique_id=1735291739]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0.12961417, 0)
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_yev5y")
+
+[editable path="GridContainer/SubViewportContainer/SubViewport/smooth_backdrop"]
